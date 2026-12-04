@@ -107,5 +107,5 @@ I build software where **product craft meets systems engineering**, pairing clea
 
 <div align="center">
   <sub>Open to collaborating on ambitious web products, AI/ML experiments, and Web3 tooling.</sub><br />
-  <sub>Last synced: <!--TIMESTAMP_START-->2026-12-03 23:13:11 UTC<!--TIMESTAMP_END--></sub>
+  <sub>Last synced: <!--TIMESTAMP_START-->2026-12-04 12:26:42 UTC<!--TIMESTAMP_END--></sub>
 </div>
