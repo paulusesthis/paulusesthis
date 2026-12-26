@@ -13,24 +13,24 @@
   <rect x="0.5" y="0.5" rx="6" width="299" height="194" stroke="#30363d" stroke-opacity="1" fill="#000000" fill-opacity="0"/>
   <text x="25" y="33" class="header">Most Used Languages</text>
   <g transform="translate(25, 52)" clip-path="url(#bar-clip)">
-    <rect x="0.00" y="0" width="176.64" height="8" fill="#3178c6"/><rect x="176.64" y="0" width="44.86" height="8" fill="#e34c26"/><rect x="221.50" y="0" width="16.28" height="8" fill="#3572A5"/><rect x="237.78" y="0" width="6.18" height="8" fill="#f1e05a"/><rect x="243.96" y="0" width="5.85" height="8" fill="#663399"/><rect x="249.81" y="0" width="2.00" height="8" fill="#AA6746"/>
+    <rect x="0.00" y="0" width="166.82" height="8" fill="#3178c6"/><rect x="166.82" y="0" width="42.18" height="8" fill="#e34c26"/><rect x="209.00" y="0" width="28.36" height="8" fill="#3572A5"/><rect x="237.36" y="0" width="6.58" height="8" fill="#f1e05a"/><rect x="243.94" y="0" width="5.87" height="8" fill="#663399"/><rect x="249.82" y="0" width="2.00" height="8" fill="#AA6746"/>
   </g>
   
     <g transform="translate(25, 92)">
       <circle cx="5" cy="-4" r="5" fill="#3178c6"/>
-      <text x="16" y="0" class="lang-name">TypeScript <tspan class="lang-pct">70.7%</tspan></text>
+      <text x="16" y="0" class="lang-name">TypeScript <tspan class="lang-pct">66.7%</tspan></text>
     </g>
     <g transform="translate(165, 92)">
       <circle cx="5" cy="-4" r="5" fill="#e34c26"/>
-      <text x="16" y="0" class="lang-name">HTML <tspan class="lang-pct">17.9%</tspan></text>
+      <text x="16" y="0" class="lang-name">HTML <tspan class="lang-pct">16.9%</tspan></text>
     </g>
     <g transform="translate(25, 120)">
       <circle cx="5" cy="-4" r="5" fill="#3572A5"/>
-      <text x="16" y="0" class="lang-name">Python <tspan class="lang-pct">6.5%</tspan></text>
+      <text x="16" y="0" class="lang-name">Python <tspan class="lang-pct">11.3%</tspan></text>
     </g>
     <g transform="translate(165, 120)">
       <circle cx="5" cy="-4" r="5" fill="#f1e05a"/>
-      <text x="16" y="0" class="lang-name">JavaScript <tspan class="lang-pct">2.5%</tspan></text>
+      <text x="16" y="0" class="lang-name">JavaScript <tspan class="lang-pct">2.6%</tspan></text>
     </g>
     <g transform="translate(25, 148)">
       <circle cx="5" cy="-4" r="5" fill="#663399"/>
