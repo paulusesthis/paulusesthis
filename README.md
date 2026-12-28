@@ -14,7 +14,7 @@ Full-stack developer building web products, on-chain tools and applied AI.
 
 <p align="center">
   <a href="https://uselexeme.vercel.app"><img src="./assets/lexeme-cover.png" alt="Lexeme: a better way to stake TAO" width="49%" /></a>
-  <a href="https://trenchfun.live"><img src="./assets/trenchfun-cover.png" alt="TrenchFun: paper-trade live Solana pools, risk zero SOL" width="49%" /></a>
+  <a href="https://www.sharebox.live"><img src="./assets/sharebox-cover.png" alt="Sharebox: share anything between devices in seconds" width="49%" /></a>
 </p>
 
 <p>
@@ -24,9 +24,9 @@ Full-stack developer building web products, on-chain tools and applied AI.
 </p>
 
 <p>
-  <img src="./assets/icon-trenchfun.svg" align="left" width="48" height="62" alt="" />
-  <a href="https://trenchfun.live"><b>TrenchFun</b></a> &nbsp;·&nbsp; <a href="https://github.com/paulusesthis/trenchfun">code</a><br />
-  Practice trading live Solana pools without risking real SOL.
+  <img src="./assets/icon-sharebox.svg" align="left" width="48" height="62" alt="" />
+  <a href="https://www.sharebox.live"><b>Sharebox</b></a><br />
+  Send text, files and passwords between your devices.
 </p>
 
 <p>
@@ -36,9 +36,9 @@ Full-stack developer building web products, on-chain tools and applied AI.
 </p>
 
 <p>
-  <img src="./assets/icon-sharebox.svg" align="left" width="48" height="62" alt="" />
-  <a href="https://www.sharebox.live"><b>Sharebox</b></a><br />
-  Send text, files and passwords between your devices.
+  <img src="./assets/icon-trenchfun.svg" align="left" width="48" height="62" alt="" />
+  <a href="https://trenchfun.live"><b>TrenchFun</b></a> &nbsp;·&nbsp; <a href="https://github.com/paulusesthis/trenchfun">code</a><br />
+  Practice trading live Solana pools without risking real SOL.
 </p>
 
 <br />
