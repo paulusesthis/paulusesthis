@@ -1,12 +1,11 @@
-<div align="center">
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/orbit-dark.svg" /><img src="./assets/orbit-light.svg" alt="Mofiyinfoluwa P. Abegunde, with the Lexeme, TrenchFun, Stackle and Sharebox logos in orbit" width="100%" /></picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/headline-dark.svg" />
+  <img src="./assets/headline-light.svg" alt="Mofiyinfoluwa P. Abegunde builds Lexeme, TrenchFun, Stackle and Sharebox" width="100%" />
+</picture>
 
 Full-stack developer building web products, on-chain tools and applied AI.
 
 [LinkedIn](https://www.linkedin.com/in/paul-abegunde-115823364/) &nbsp;·&nbsp; [X](https://x.com/0xPaullll) &nbsp;·&nbsp; [Email](mailto:fiyinfolu08@gmail.com)
-
-</div>
 
 <br />
 
