@@ -45,7 +45,19 @@ Full-stack developer building web products, on-chain tools and applied AI.
 
 ### Tools
 
-TypeScript, React, Tailwind CSS, Node.js, Fastify, Python, FastAPI, PostgreSQL, Solidity, Rust, Figma
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tools/Typescript-dark.svg" /><img src="./assets/tools/Typescript-light.svg" alt="TypeScript" height="40" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tools/React-dark.svg" /><img src="./assets/tools/React-light.svg" alt="React" height="40" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tools/Tailwindcss-dark.svg" /><img src="./assets/tools/Tailwindcss-light.svg" alt="Tailwind CSS" height="40" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tools/Nodejs-dark.svg" /><img src="./assets/tools/Nodejs-light.svg" alt="Node.js" height="40" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tools/Fastify-dark.svg" /><img src="./assets/tools/Fastify-light.svg" alt="Fastify" height="40" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tools/Python-dark.svg" /><img src="./assets/tools/Python-light.svg" alt="Python" height="40" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tools/Fastapi-dark.svg" /><img src="./assets/tools/Fastapi-light.svg" alt="FastAPI" height="40" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tools/Postgresql-dark.svg" /><img src="./assets/tools/Postgresql-light.svg" alt="PostgreSQL" height="40" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tools/Solidity-dark.svg" /><img src="./assets/tools/Solidity-light.svg" alt="Solidity" height="40" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tools/Rust-dark.svg" /><img src="./assets/tools/Rust-light.svg" alt="Rust" height="40" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tools/Figma-dark.svg" /><img src="./assets/tools/Figma-light.svg" alt="Figma" height="40" /></picture>
+</p>
 
 <br />
 
