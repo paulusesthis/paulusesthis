@@ -1,12 +1,13 @@
-# Mofiyinfoluwa P. Abegunde
+# Paul Abegunde
 
-Full-stack developer building web products, on-chain tools and applied AI.
+Full-stack developer and UI/UX designer building web products, on-chain tools and applied AI.
 
 [LinkedIn](https://www.linkedin.com/in/paul-abegunde-115823364/) &nbsp;·&nbsp; [X](https://x.com/0xPaullll) &nbsp;·&nbsp; [Email](mailto:fiyinfolu08@gmail.com)
 
 ### What I do
 
 - **Full-stack development.** I build web applications end to end, from interface to database to launch.
+- **UI/UX design.** I design clean interfaces that people understand the first time they use them.
 - **Blockchain.** I build decentralized finance tools that make on-chain trading clearer and safer.
 - **Artificial intelligence.** I build AI assistants and agents into products, where they help people make decisions.
 
@@ -56,10 +57,11 @@ Full-stack developer building web products, on-chain tools and applied AI.
   <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tools/Figma-dark.svg" /><img src="./assets/tools/Figma-light.svg" alt="Figma" height="40" /></picture>
 </p>
 
-### Activity
+### GitHub activity
 
 <p>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg" /><img src="./assets/contributions-light.svg" alt="My GitHub contributions per day over the last 30 days" width="100%" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/streak-dark.svg" /><img src="./assets/streak-light.svg" alt="My current and longest contribution streaks" width="264" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg" /><img src="./assets/contributions-light.svg" alt="My GitHub contributions per day over the last 30 days" width="560" /></picture>
 </p>
 
 <p><sub>Updated <!--TIMESTAMP_START-->28 December 2026<!--TIMESTAMP_END--></sub></p>

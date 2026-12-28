@@ -1,16 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="276" height="196" viewBox="0 0 276 196" fill="none" role="img" aria-label="Current streak 37 days, longest in the last year 37 days">
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="150" viewBox="0 0 264 150" fill="none" role="img" aria-label="Current streak 37 days, longest in the past year 37 days">
   <style>
-    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; font-size: 13px; fill: #59636e; }
-    .title { font-size: 14px; font-weight: 600; fill: #1f2328; }
-    .value { font-weight: 600; fill: #1f2328; }
-    .big { font-size: 44px; font-weight: 600; letter-spacing: -1px; fill: #1f2328; }
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; font-size: 14px; fill: #59636e; }
+    .strong { font-weight: 600; fill: #1f2328; }
+    .big { font-size: 48px; font-weight: 600; letter-spacing: -1px; fill: #1f2328; }
     .small { font-size: 12px; }
   </style>
-  <rect x="0.5" y="0.5" width="275" height="195" rx="12" fill="#f6f8fa" stroke="#d1d9e0"/>
-  <text x="20" y="33" class="title">Current streak</text>
-  <text x="20" y="98" class="big">37</text>
-  <text x="20" y="122">days in a row</text>
-  <rect x="20" y="142" width="236" height="6" rx="3" fill="#d1d9e0"/>
-  <rect x="20" y="142" width="236.0" height="6" rx="3" fill="#0969da"/>
-  <text x="20" y="171">Longest, past year</text><text x="256" y="171" text-anchor="end" class="value">37 days</text>
+  <rect y="4" width="10" height="10" rx="2" fill="#1a7f37"/>
+  <text x="18" y="14" class="strong">Current streak</text>
+  <text x="-2" y="70"><tspan class="big">37</tspan><tspan dx="6">days</tspan></text>
+  <text y="100">Since 22 November</text>
+  <text y="122">Longest in the past year: 37 days</text>
 </svg>
