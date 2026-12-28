@@ -2,7 +2,11 @@
 
 Full-stack developer and UI/UX designer building web products, on-chain tools and applied AI.
 
-[LinkedIn](https://www.linkedin.com/in/paul-abegunde-115823364/) &nbsp;·&nbsp; [X](https://x.com/0xPaullll) &nbsp;·&nbsp; [Email](mailto:fiyinfolu08@gmail.com)
+<p>
+  <a href="https://www.linkedin.com/in/paul-abegunde-115823364/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/social/linkedin-dark.svg" /><img src="./assets/social/linkedin-light.svg" alt="LinkedIn" height="40" /></picture></a>
+  <a href="https://x.com/0xPaullll"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/social/x-dark.svg" /><img src="./assets/social/x-light.svg" alt="X" height="40" /></picture></a>
+  <a href="mailto:fiyinfolu08@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/social/email-dark.svg" /><img src="./assets/social/email-light.svg" alt="Email" height="40" /></picture></a>
+</p>
 
 ### What I do
 
