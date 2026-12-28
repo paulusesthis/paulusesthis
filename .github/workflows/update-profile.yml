@@ -16,14 +16,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate GitHub stats SVGs
+      - name: Generate activity cards
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node .github/scripts/generate-stats.mjs
 
       - name: Update timestamp
         run: |
-          TIMESTAMP=$(date -u +"%Y-%m-%d %H:%M:%S UTC")
+          TIMESTAMP=$(date -u +"%-d %B %Y")
 
           perl -0777 -i -pe "s|<!--TIMESTAMP_START-->.*?<!--TIMESTAMP_END-->|<!--TIMESTAMP_START-->$TIMESTAMP<!--TIMESTAMP_END-->|gs" README.md
 
