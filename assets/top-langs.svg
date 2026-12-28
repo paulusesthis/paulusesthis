@@ -13,12 +13,12 @@
   <rect x="0.5" y="0.5" rx="6" width="299" height="194" stroke="#30363d" stroke-opacity="1" fill="#000000" fill-opacity="0"/>
   <text x="25" y="33" class="header">Most Used Languages</text>
   <g transform="translate(25, 52)" clip-path="url(#bar-clip)">
-    <rect x="0.00" y="0" width="161.78" height="8" fill="#3178c6"/><rect x="161.78" y="0" width="40.34" height="8" fill="#e34c26"/><rect x="202.12" y="0" width="35.72" height="8" fill="#3572A5"/><rect x="237.84" y="0" width="6.29" height="8" fill="#f1e05a"/><rect x="244.13" y="0" width="5.69" height="8" fill="#663399"/><rect x="249.83" y="0" width="2.00" height="8" fill="#AA6746"/>
+    <rect x="0.00" y="0" width="161.55" height="8" fill="#3178c6"/><rect x="161.55" y="0" width="40.26" height="8" fill="#e34c26"/><rect x="201.81" y="0" width="36.06" height="8" fill="#3572A5"/><rect x="237.86" y="0" width="6.28" height="8" fill="#f1e05a"/><rect x="244.14" y="0" width="5.68" height="8" fill="#663399"/><rect x="249.83" y="0" width="2.00" height="8" fill="#AA6746"/>
   </g>
   
     <g transform="translate(25, 92)">
       <circle cx="5" cy="-4" r="5" fill="#3178c6"/>
-      <text x="16" y="0" class="lang-name">TypeScript <tspan class="lang-pct">64.7%</tspan></text>
+      <text x="16" y="0" class="lang-name">TypeScript <tspan class="lang-pct">64.6%</tspan></text>
     </g>
     <g transform="translate(165, 92)">
       <circle cx="5" cy="-4" r="5" fill="#e34c26"/>
@@ -26,7 +26,7 @@
     </g>
     <g transform="translate(25, 120)">
       <circle cx="5" cy="-4" r="5" fill="#3572A5"/>
-      <text x="16" y="0" class="lang-name">Python <tspan class="lang-pct">14.3%</tspan></text>
+      <text x="16" y="0" class="lang-name">Python <tspan class="lang-pct">14.4%</tspan></text>
     </g>
     <g transform="translate(165, 120)">
       <circle cx="5" cy="-4" r="5" fill="#f1e05a"/>
