@@ -12,6 +12,7 @@ query($login: String!) {
   user(login: $login) {
     repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
       nodes {
+        stargazerCount
         languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
           edges {
             size
@@ -23,6 +24,8 @@ query($login: String!) {
       }
     }
     contributionsCollection {
+      totalCommitContributions
+      restrictedContributionsCount
       contributionCalendar {
         totalContributions
         weeks {
@@ -33,18 +36,23 @@ query($login: String!) {
         }
       }
     }
+    pullRequests {
+      totalCount
+    }
   }
 }
 `;
 
-// GitHub's own text and accent colors, so the card sits naturally on the page.
+// GitHub's own colors, so the cards sit naturally on the page in either theme.
 const THEMES = {
-  light: { text: "#1f2328", muted: "#59636e", line: "#d1d9e0", bar: "#0969da" },
-  dark: { text: "#f0f6fc", muted: "#9198a1", line: "#3d444d", bar: "#4493f8" },
+  light: { text: "#1f2328", muted: "#59636e", card: "#f6f8fa", line: "#d1d9e0", accent: "#0969da" },
+  dark: { text: "#f0f6fc", muted: "#9198a1", card: "#151b23", line: "#3d444d", accent: "#4493f8" },
 };
 
 const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const CARD = { width: 276, height: 196 };
+const CHART_DAYS = 30;
 
 async function fetchGitHubData(username) {
   const token = process.env.GITHUB_TOKEN;
@@ -91,12 +99,30 @@ function escapeXml(str) {
     .replaceAll("'", "&apos;");
 }
 
+function countStreaks(days) {
+  let longest = 0;
+  let run = 0;
+  for (const { count } of days) {
+    run = count ? run + 1 : 0;
+    longest = Math.max(longest, run);
+  }
+
+  // A day with nothing yet does not break the streak until it is over.
+  let idx = days.length - 1;
+  if (idx >= 0 && !days[idx].count) idx -= 1;
+  let current = 0;
+  while (idx >= 0 && days[idx].count) {
+    current += 1;
+    idx -= 1;
+  }
+  return { current, longest };
+}
+
 export function summarize(user) {
-  const calendar = user.contributionsCollection.contributionCalendar;
-  const weeks = calendar.weeks.map(({ contributionDays }) => ({
-    start: contributionDays[0].date,
-    count: contributionDays.reduce((sum, day) => sum + day.contributionCount, 0),
-  }));
+  const { contributionCalendar: calendar, ...collection } = user.contributionsCollection;
+  const days = calendar.weeks
+    .flatMap((week) => week.contributionDays)
+    .map(({ date, contributionCount }) => ({ date, count: contributionCount }));
 
   const sizes = new Map();
   for (const repo of user.repositories.nodes) {
@@ -105,80 +131,148 @@ export function summarize(user) {
     }
   }
   const totalSize = [...sizes.values()].reduce((sum, size) => sum + size, 0) || 1;
-  const languages = [...sizes]
-    .map(([name, size]) => ({ name, percent: Math.round((size / totalSize) * 100) }))
-    .filter(({ percent }) => percent >= 1)
-    .sort((a, b) => b.percent - a.percent)
-    .slice(0, 5);
 
-  return { total: calendar.totalContributions, weeks, languages };
+  return {
+    days,
+    contributions: calendar.totalContributions,
+    commits: collection.totalCommitContributions + collection.restrictedContributionsCount,
+    pullRequests: user.pullRequests.totalCount,
+    stars: user.repositories.nodes.reduce((sum, repo) => sum + repo.stargazerCount, 0),
+    streak: countStreaks(days),
+    languages: [...sizes]
+      .map(([name, size]) => ({ name, percent: Math.round((size / totalSize) * 100) }))
+      .filter(({ percent }) => percent >= 1)
+      .sort((a, b) => b.percent - a.percent)
+      .slice(0, 4),
+  };
 }
 
-export function renderActivitySvg({ total, weeks, languages }, theme) {
-  const width = 840;
-  const height = 212;
-  const baseline = 136;
-  const plotHeight = 76;
-  const step = width / weeks.length;
-  const barWidth = step - 4;
-  const peak = Math.max(1, ...weeks.map((week) => week.count));
-
-  const bars = weeks
-    .map(({ start, count }, idx) => {
-      if (!count) return "";
-      const h = Math.max(3, (count / peak) * plotHeight);
-      const r = Math.min(3, h);
-      const x = idx * step + 2;
-      const right = x + barWidth;
-      const top = baseline - h;
-      const d =
-        `M${x.toFixed(1)} ${baseline}V${(top + r).toFixed(1)}q0-${r} ${r}-${r}` +
-        `H${(right - r).toFixed(1)}q${r} 0 ${r} ${r}V${baseline}Z`;
-      return `\n  <path d="${d}" fill="${theme.bar}"><title>Week of ${start}: ${count}</title></path>`;
-    })
-    .join("");
-
-  const monthOf = (week) => Number(week.start.slice(5, 7)) - 1;
-  const monthLabels = weeks
-    .map((week, idx) => {
-      const month = monthOf(week);
-      const x = idx * step + 2;
-      // Label the first week of each month, unless it would run off the right edge.
-      if (idx === 0 || month === monthOf(weeks[idx - 1]) || x > width - 26) return "";
-      return `\n  <text x="${x.toFixed(1)}" y="${baseline + 18}" class="small">${MONTHS[month]}</text>`;
-    })
-    .join("");
-
-  const languageText = languages
-    .map(({ name, percent }, idx) => `<tspan class="name" dx="${idx ? 18 : 0}">${escapeXml(name)}</tspan> ${percent}%`)
-    .join("");
-
-  const label =
-    `${total} contributions in the last year. Languages in public repositories: ` +
-    languages.map(({ name, percent }) => `${name} ${percent}%`).join(", ");
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeXml(label)}">
+function renderCard({ width, height, title, label, theme, body }) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" fill="none" role="img" aria-label="${escapeXml(label)}">
   <style>
-    text { font-family: ${FONT}; fill: ${theme.muted}; }
-    .title { font-size: 16px; }
-    .total { font-weight: 600; fill: ${theme.text}; }
+    text { font-family: ${FONT}; font-size: 13px; fill: ${theme.muted}; }
+    .title { font-size: 14px; font-weight: 600; fill: ${theme.text}; }
+    .value { font-weight: 600; fill: ${theme.text}; }
+    .big { font-size: 44px; font-weight: 600; letter-spacing: -1px; fill: ${theme.text}; }
     .small { font-size: 12px; }
-    .langs { font-size: 14px; }
-    .name { font-weight: 600; fill: ${theme.text}; }
   </style>
-  <text x="2" y="20" class="title"><tspan class="total">${total.toLocaleString("en-US")} contributions</tspan> in the last year</text>
-  <text x="${width - 2}" y="20" text-anchor="end" class="small">Per week, busiest ${peak}</text>${bars}
-  <path d="M0 ${baseline + 0.5}H${width}" stroke="${theme.line}"/>${monthLabels}
-  <text x="2" y="${height - 12}" class="langs">${languageText}</text>
+  <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="12" fill="${theme.card}" stroke="${theme.line}"/>
+  <text x="20" y="33" class="title">${title}</text>
+${body}
 </svg>
 `;
 }
 
-export function writeActivityCards(user) {
+function renderStats({ contributions, commits, pullRequests, stars }, theme) {
+  const rows = [
+    ["Contributions, past year", contributions],
+    ["Commits, past year", commits],
+    ["Pull requests", pullRequests],
+    ["Stars earned", stars],
+  ];
+  const body = rows
+    .map(([name, value], idx) => {
+      const y = 72 + idx * 32;
+      const rule = idx ? `  <path d="M20 ${y - 20.5}H${CARD.width - 20}" stroke="${theme.line}"/>\n` : "";
+      return `${rule}  <text x="20" y="${y}">${name}</text><text x="${CARD.width - 20}" y="${y}" text-anchor="end" class="value">${value.toLocaleString("en-US")}</text>`;
+    })
+    .join("\n");
+  const label = `GitHub stats: ${rows.map(([name, value]) => `${name} ${value}`).join(", ")}`;
+  return renderCard({ ...CARD, title: "Stats", label, theme, body });
+}
+
+function renderStreak({ streak: { current, longest } }, theme) {
+  const barWidth = CARD.width - 40;
+  const filled = longest ? (current / longest) * barWidth : 0;
+  const plural = (n) => (n === 1 ? "day" : "days");
+  const body = `  <text x="20" y="98" class="big">${current}</text>
+  <text x="20" y="122">${plural(current)} in a row</text>
+  <rect x="20" y="142" width="${barWidth}" height="6" rx="3" fill="${theme.line}"/>
+${filled ? `  <rect x="20" y="142" width="${Math.max(6, filled).toFixed(1)}" height="6" rx="3" fill="${theme.accent}"/>\n` : ""}  <text x="20" y="171">Longest, past year</text><text x="${CARD.width - 20}" y="171" text-anchor="end" class="value">${longest} ${plural(longest)}</text>`;
+  const label = `Current streak ${current} ${plural(current)}, longest in the last year ${longest} ${plural(longest)}`;
+  return renderCard({ ...CARD, title: "Current streak", label, theme, body });
+}
+
+function renderLanguages({ languages }, theme) {
+  const barWidth = CARD.width - 40;
+  const body = languages
+    .map(({ name, percent }, idx) => {
+      const y = 63 + idx * 33;
+      return `  <text x="20" y="${y}">${escapeXml(name)}</text><text x="${CARD.width - 20}" y="${y}" text-anchor="end" class="value">${percent}%</text>
+  <rect x="20" y="${y + 8}" width="${barWidth}" height="4" rx="2" fill="${theme.line}"/>
+  <rect x="20" y="${y + 8}" width="${Math.max(4, (percent / 100) * barWidth).toFixed(1)}" height="4" rx="2" fill="${theme.accent}"/>`;
+    })
+    .join("\n");
+  const label = `Most used languages: ${languages.map(({ name, percent }) => `${name} ${percent}%`).join(", ")}`;
+  return renderCard({ ...CARD, title: "Languages", label, theme, body });
+}
+
+function renderContributions({ days: allDays }, theme) {
+  const width = 840;
+  const height = 230;
+  const days = allDays.slice(-CHART_DAYS);
+  const total = days.reduce((sum, day) => sum + day.count, 0);
+  const peak = Math.max(1, ...days.map((day) => day.count));
+  const left = 24;
+  const right = width - 24;
+  const top = 78;
+  const baseline = 188;
+  const points = days.map(({ date, count }, idx) => ({
+    date,
+    count,
+    x: left + (idx / Math.max(1, days.length - 1)) * (right - left),
+    y: baseline - (count / peak) * (baseline - top),
+  }));
+  const dayLabel = (date) => `${Number(date.slice(8, 10))} ${MONTHS[Number(date.slice(5, 7)) - 1]}`;
+
+  // Control points at the midpoint keep the curve from rising above or dipping below the data.
+  const line = points
+    .map(({ x, y }, idx) => {
+      if (!idx) return `M${x.toFixed(1)} ${y.toFixed(1)}`;
+      const previous = points[idx - 1];
+      const middle = ((previous.x + x) / 2).toFixed(1);
+      return `C${middle} ${previous.y.toFixed(1)} ${middle} ${y.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`;
+    })
+    .join("");
+
+  const lastIdx = points.length - 1;
+  const dates = points
+    .map(({ date, x }, idx) => {
+      if ((lastIdx - idx) % 7) return "";
+      const anchor = idx === lastIdx ? "end" : idx === 0 ? "start" : "middle";
+      return `\n  <text x="${x.toFixed(1)}" y="${baseline + 22}" text-anchor="${anchor}" class="small">${dayLabel(date)}</text>`;
+    })
+    .join("");
+
+  const best = points.find(({ count }) => count === peak);
+  const marker = best
+    ? `\n  <circle cx="${best.x.toFixed(1)}" cy="${best.y.toFixed(1)}" r="4.5" fill="${theme.accent}" stroke="${theme.card}" stroke-width="2"/>
+  <text x="${Math.min(right - 12, Math.max(left + 12, best.x)).toFixed(1)}" y="${(best.y - 12).toFixed(1)}" text-anchor="middle" class="value">${best.count}</text>`
+    : "";
+
+  const body = `  <defs><linearGradient id="area" x1="0" y1="${top}" x2="0" y2="${baseline}" gradientUnits="userSpaceOnUse"><stop stop-color="${theme.accent}" stop-opacity="0.28"/><stop offset="1" stop-color="${theme.accent}" stop-opacity="0"/></linearGradient></defs>
+  <text x="${width - 20}" y="33" text-anchor="end"><tspan class="value">${total.toLocaleString("en-US")}</tspan> in the last ${days.length} days</text>
+  <path d="M${left} ${baseline + 0.5}H${right}" stroke="${theme.line}"/>
+  <path d="${line}V${baseline}H${left}Z" fill="url(#area)"/>
+  <path d="${line}" stroke="${theme.accent}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${marker}${dates}`;
+  const label = `${total} contributions in the last ${days.length} days, at most ${peak} in one day`;
+  return renderCard({ width, height, title: "Contributions", label, theme, body });
+}
+
+const CARDS = {
+  contributions: renderContributions,
+  stats: renderStats,
+  streak: renderStreak,
+  languages: renderLanguages,
+};
+
+export function writeCards(user) {
   const summary = summarize(user);
   mkdirSync(ASSETS_DIR, { recursive: true });
-  for (const [name, theme] of Object.entries(THEMES)) {
-    writeFileSync(resolve(ASSETS_DIR, `activity-${name}.svg`), renderActivitySvg(summary, theme), "utf8");
+  for (const [themeName, theme] of Object.entries(THEMES)) {
+    for (const [name, render] of Object.entries(CARDS)) {
+      writeFileSync(resolve(ASSETS_DIR, `${name}-${themeName}.svg`), render(summary, theme), "utf8");
+    }
   }
   return summary;
 }
@@ -186,8 +280,8 @@ export function writeActivityCards(user) {
 if (process.argv[1] && resolve(process.argv[1]) === SCRIPT_PATH) {
   fetchGitHubData(USERNAME)
     .then((user) => {
-      const { total, languages } = writeActivityCards(user);
-      console.log("Generated activity cards in assets/", { total, languages });
+      const { days, ...summary } = writeCards(user);
+      console.log("Generated profile cards in assets/", summary);
     })
     .catch((err) => {
       console.error(err);
